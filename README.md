@@ -10,7 +10,7 @@ To reach it from outside, I am building my own SSH tunnel over UDP. It should wo
 
 ## Architecture
 
-![ssh on the MacBook goes through tunnel-mac, over UDP to tunnel-server on the home server, and on to sshd](architecture.svg)
+![ssh on the MacBook goes through tunnel-client, over UDP to tunnel-server on the home server, and on to sshd](architecture.svg)
 
 Only my Mac can connect, and all packets are encrypted. For now the tunnel only works on the home Wi-Fi. Next, a small Cloudflare Worker will help both sides find each other from outside. More about it: [architecture of home-tunnel](https://github.com/hyunseop827/home-tunnel/blob/main/docs/01-architecture.md).
 
