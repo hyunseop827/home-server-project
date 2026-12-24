@@ -6,17 +6,17 @@
 
 An old laptop at home is now my server. I want to use it from anywhere like a small cloud of my own: move files, write code and run AI agents on it.
 
-To reach it from outside, I am building my own SSH tunnel over UDP. It should work without opening a port in the router.
+To reach it from outside, I built my own SSH tunnel over UDP. It works without opening a port in the router.
 
 ## Architecture
 
-![The home server from the bottom up: Debian 13, then server-dotfiles, then server-dashboard and home-tunnel. The MacBook reaches it with ssh at home, and from outside with home-tunnel, which is not finished yet](server.svg)
+![The home server from the bottom up: Debian 13, then server-dotfiles, then server-dashboard and home-tunnel. The MacBook reaches it with ssh at home, and from outside with home-tunnel](server.svg)
 
 The numbers are the steps of the [tutorial](#tutorial), from the bottom up. The colored boxes are my own repositories. This is the tunnel (5) in detail:
 
 ![ssh on the MacBook goes through tunnel-client, over UDP to tunnel-server on the home server, and on to sshd](architecture.svg)
 
-Only my MacBook can connect, and all packets are encrypted. Both sides meet at a small Cloudflare Worker and then look for a direct way. If there is none, the Worker passes on the data. At home it works, from outside it is not finished yet. More about it: [architecture of home-tunnel](https://github.com/hyunseop827/home-tunnel/blob/main/docs/01-architecture.md).
+Only my MacBook can connect, and all packets are encrypted. Both sides meet at a small Cloudflare Worker and then look for a direct way. If there is none, the Worker passes on the data. More about it: [architecture of home-tunnel](https://github.com/hyunseop827/home-tunnel/blob/main/docs/01-architecture.md).
 
 ## Why?
 
@@ -98,8 +98,8 @@ It worked if you see it on the screen of the laptop.
 
 ### 5. Open the tunnel
 
-**On both computers**, so open a second window on the MacBook. Follow [home-tunnel](https://github.com/hyunseop827/home-tunnel#install). There, "the client" is the MacBook. **From outside it is not finished yet.**
+**On both computers**, so open a second window on the MacBook. Follow [home-tunnel](https://github.com/hyunseop827/home-tunnel#install). There, "the client" is the MacBook.
 
 If there is a Worker at Cloudflare from before, do not make a new one in step 8 there. Only [save its address](TROUBLESHOOTING.md#the-address-of-the-worker-is-not-saved-yet).
 
-It worked if `bin/tunnel-client` on the MacBook logs in to the server.
+It worked if `bin/tunnel-client` on the MacBook logs in to the server. Then test it from outside: connect the MacBook to a phone hotspot and run it again.
